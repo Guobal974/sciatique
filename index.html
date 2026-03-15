@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme Sciatique — Soulager & Récupérer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --warm-white: #fff9f4;
+      --card: #ffffff;
+      --border: #ede8e0;
+      --border2: #e0d8cc;
+      --teal: #4a9b8e;
+      --teal-light: #e8f5f3;
+      --teal-mid: #b5ddd8;
+      --amber: #d4845a;
+      --amber-light: #fdf0e8;
+      --lavender: #8b7eb8;
+      --lavender-light: #f0eef8;
+      --sage: #7a9e7e;
+      --sage-light: #edf4ee;
+      --text: #2d2926;
+      --text-soft: #5a5350;
+      --muted: #9a9490;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,.07);
+      --shadow-card: 0 2px 12px rgba(0,0,0,.05);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .7; }
+    }
+    .fade-in { animation: fadeUp .6s ease forwards; }
+
+    /* ─── HEADER ──────────────────────────── */
+    header {
+      background: linear-gradient(160deg, #e8f5f3 0%, #faf0e8 60%, #f0eef8 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,155,142,.12) 0%, transparent 70%);
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-mid);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      margin-bottom: 22px;
+    }
+    header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(32px, 7vw, 58px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    header h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    header .subtitle {
+      font-size: 16px;
+      color: var(--text-soft);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+    .header-disclaimer {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--amber-light);
+      border: 1px solid #f0c8a8;
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-size: 12.5px;
+      color: #8a5030;
+      max-width: 560px;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    /* ─── NAV PILLS ────────────────────────── */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px 20px 0;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .nav-pill {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* ─── MAIN LAYOUT ──────────────────────── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ─── SECTION TITLES ───────────────────── */
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .section-desc {
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    /* ─── DIVIDER ──────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ─── INFO CARDS ────────────────────────── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .info-card .ic-icon { font-size: 26px; margin-bottom: 8px; }
+    .info-card .ic-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .info-card .ic-value {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    /* ─── COMPRENDRE ────────────────────────── */
+    .understand-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 580px) { .understand-grid { grid-template-columns: 1fr; } }
+    .understand-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .understand-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .understand-card ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    .understand-card ul li {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      padding-left: 14px;
+      position: relative;
+    }
+    .understand-card ul li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .understand-card ul li:last-child { border-bottom: none; }
+
+    /* ─── PROGRAMME TABS ────────────────────── */
+    .prog-tabs {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px;
+      gap: 2px;
+      margin-bottom: 28px;
+      width: fit-content;
+      box-shadow: var(--shadow-card);
+    }
+    .prog-tab {
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .prog-tab.active {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    /* ─── MOMENT BLOCK ──────────────────────── */
+    .moment-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .moment-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: background .15s;
+    }
+    .moment-header:hover { background: var(--cream); }
+    .moment-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .icon-matin  { background: #fff5e0; }
+    .icon-jour   { background: var(--teal-light); }
+    .icon-soir   { background: var(--lavender-light); }
+    .icon-nuit   { background: #f0f0f8; }
+    .moment-info { flex: 1; }
+    .moment-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .moment-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .moment-duration {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .moment-toggle {
+      color: var(--muted);
+      font-size: 18px;
+      transition: transform .25s;
+      margin-left: 8px;
+    }
+    .moment-toggle.open { transform: rotate(180deg); }
+    .moment-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 20px;
+    }
+    .moment-body.open { display: block; }
+
+    /* ─── EXERCISE ITEM ─────────────────────── */
+    .ex-list { display: flex; flex-direction: column; gap: 12px; }
+    .ex-item {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .ex-num {
+      width: 28px; height: 28px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ex-content { flex: 1; }
+    .ex-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .ex-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+    .ex-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ex-badge {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-time  { background: var(--teal-light);     color: var(--teal);     border: 1px solid var(--teal-mid); }
+    .b-reps  { background: var(--amber-light);    color: var(--amber);    border: 1px solid #f0c8a8; }
+    .b-tip   { background: var(--lavender-light); color: var(--lavender); border: 1px solid #d0c8e8; }
+    .b-warn  { background: #fff0f0;               color: #c0504a;         border: 1px solid #f0c0bc; }
+    .b-sage  { background: var(--sage-light);     color: var(--sage);     border: 1px solid #c0d8c0; }
+
+    /* ─── PROGRAM TABS CONTENT ──────────────── */
+    .prog-content { display: none; }
+    .prog-content.active { display: block; }
+
+    /* ─── ASTUCE CARDS ──────────────────────── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .tip-card .t-icon { font-size: 26px; margin-bottom: 10px; }
+    .tip-card h4 {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .tip-card p {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+    .tip-card .t-highlight {
+      margin-top: 10px;
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* ─── POSTURES ──────────────────────────── */
+    .posture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .posture-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .posture-card .pos-icon { font-size: 36px; margin-bottom: 10px; }
+    .posture-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .posture-card p { font-size: 12px; color: var(--text-soft); }
+    .posture-card .pos-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .good { background: var(--sage-light); color: var(--sage); border: 1px solid #c0d8c0; }
+    .bad  { background: #fff0f0; color: #c0504a; border: 1px solid #f0c0bc; }
+
+    /* ─── ALERT BOX ─────────────────────────── */
+    .alert-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .alert-box .al-icon { font-size: 22px; flex-shrink: 0; }
+    .alert-urgent  { background: #fff0f0; border: 1px solid #f0c0bc; }
+    .alert-info    { background: var(--teal-light); border: 1px solid var(--teal-mid); }
+    .alert-warning { background: var(--amber-light); border: 1px solid #f0c8a8; }
+
+    /* ─── PROGRESS TRACKER ──────────────────── */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none;
+    }
+    .day-cell:hover { border-color: var(--teal); color: var(--teal); }
+    .day-cell.done  { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .tracker-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ─── DOULEUR SCALE ─────────────────────── */
+    .pain-scale {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .pain-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      color: var(--muted);
+    }
+    .pain-dot.selected, .pain-dot:hover { transform: scale(1.15); }
+    .p1, .p2, .p3 { border-color: #4caf50; }
+    .p4, .p5, .p6 { border-color: #ff9800; }
+    .p7, .p8       { border-color: #ff5722; }
+    .p9, .p10      { border-color: #f44336; }
+    .p1.selected   { background: #4caf50; color: #fff; }
+    .p2.selected   { background: #66bb6a; color: #fff; }
+    .p3.selected   { background: #81c784; color: var(--text); }
+    .p4.selected   { background: #ffb74d; color: var(--text); }
+    .p5.selected   { background: #ffa726; color: var(--text); }
+    .p6.selected   { background: #ff9800; color: #fff; }
+    .p7.selected   { background: #ff7043; color: #fff; }
+    .p8.selected   { background: #ff5722; color: #fff; }
+    .p9.selected   { background: #f44336; color: #fff; }
+    .p10.selected  { background: #c62828; color: #fff; }
+
+    #pain-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
+      transition: all .3s;
+    }
+
+    /* ─── FOOTER ────────────────────────────── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    footer strong { color: var(--text-soft); }
+
+    /* ─── RESPONSIVE ────────────────────────── */
+    @media (max-width: 560px) {
+      .prog-tabs { flex-wrap: wrap; width: auto; border-radius: var(--radius); }
+      .prog-tab  { border-radius: 8px; }
+      .tracker-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ════════════════════════════════════════════════ -->
+<header>
+  <div class="header-badge">💚 Programme bien-être</div>
+  <h1>Soulager la <em>Sciatique</em></h1>
+  <p class="subtitle">Programme quotidien doux et progressif pour réduire la douleur, retrouver de la mobilité et améliorer le quotidien.</p>
+  <div class="header-disclaimer">
+    <span>⚠️</span>
+    <span><strong>Important :</strong> Ce programme est informatif et complémentaire à un suivi médical. Consultez votre médecin ou kinésithérapeute avant de commencer, surtout si la douleur est intense ou s'aggrave. Arrêtez tout exercice qui déclenche une douleur vive ou des fourmillements intenses.</span>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════ -->
+<div class="nav-pills">
+  <a href="#comprendre" class="nav-pill">🧠 Comprendre</a>
+  <a href="#programme" class="nav-pill">📅 Programme quotidien</a>
+  <a href="#astuces"   class="nav-pill">💡 Astuces soulagement</a>
+  <a href="#postures"  class="nav-pill">🪑 Postures</a>
+  <a href="#urgence"   class="nav-pill">🚨 Signes urgence</a>
+  <a href="#suivi"     class="nav-pill">📊 Mon suivi</a>
+</div>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── COMPRENDRE ── -->
+  <section id="comprendre">
+    <div class="info-grid">
+      <div class="info-card fade-in">
+        <div class="ic-icon">🦴</div>
+        <div class="ic-label">Nerf concerné</div>
+        <div class="ic-value">Nerf sciatique</div>
+      </div>
+      <div class="info-card fade-in">
+        <div class="ic-icon">📍</div>
+        <div class="ic-label">Trajet</div>
+        <div class="ic-value">Bas du dos → fesse → jambe</div>
+      </div>
+      <div class="info-card fade-in">
+        <div class="ic-icon">⏳</div>
+        <div class="ic-label">Durée typique</div>
+        <div class="ic-value">4 à 12 semaines</div>
+      </div>
+      <div class="info-card fade-in">
+        <div class="ic-icon">✅</div>
+        <div class="ic-label">Guérison</div>
+        <div class="ic-value">90% sans chirurgie</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-tag">Comprendre</div>
+      <div class="section-title">Qu'est-ce que la sciatique ?</div>
+      <p class="section-desc">La sciatique est une irritation ou compression du nerf sciatique — le plus long nerf du corps. Elle provoque une douleur en électricité qui descend dans la jambe.</p>
+    </div>
+
+    <div class="understand-grid">
+      <div class="understand-card">
+        <h4><span>😣</span> Symptômes fréquents</h4>
+        <ul>
+          <li>Douleur en éclair dans la fesse et la jambe</li>
+          <li>Brûlures, fourmillements ou engourdissements</li>
+          <li>Douleur aggravée en position assise prolongée</li>
+          <li>Soulagement souvent en marchant ou allongée</li>
+          <li>Faiblesse musculaire possible dans le pied</li>
+        </ul>
+      </div>
+      <div class="understand-card">
+        <h4><span>🔍</span> Causes principales</h4>
+        <ul>
+          <li>Hernie discale (la + fréquente)</li>
+          <li>Canal lombaire rétréci (sténose)</li>
+          <li>Syndrome du muscle piriforme</li>
+          <li>Arthrose lombaire</li>
+          <li>Contraction musculaire prolongée</li>
+        </ul>
+      </div>
+      <div class="understand-card">
+        <h4><span>✅</span> Ce qui aide</h4>
+        <ul>
+          <li>Rester actif (éviter l'alitement prolongé)</li>
+          <li>Étirements doux et réguliers</li>
+          <li>Chaleur sur le bas du dos</li>
+          <li>Kiné spécialisé (McKenzie, ostéo)</li>
+          <li>Anti-inflammatoires prescrits par le médecin</li>
+        </ul>
+      </div>
+      <div class="understand-card">
+        <h4><span>🚫</span> Ce qui aggrave</h4>
+        <ul>
+          <li>Station assise prolongée sans pause</li>
+          <li>Se pencher en avant en chargeant</li>
+          <li>Alitement total > 2 jours</li>
+          <li>Stress et tensions musculaires</li>
+          <li>Port de charges lourdes, torsions brusques</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PROGRAMME QUOTIDIEN ── -->
+  <section id="programme">
+    <div class="section-header">
+      <div class="section-tag">Programme</div>
+      <div class="section-title">Routine quotidienne complète</div>
+      <p class="section-desc">Adaptez l'intensité selon votre douleur du jour. Si la douleur > 6/10, faites uniquement les exercices "phase douce".</p>
+    </div>
+
+    <!-- Tabs phase -->
+    <div class="prog-tabs">
+      <div class="prog-tab active" onclick="switchProg('phase-aigue')">🔴 Phase aiguë</div>
+      <div class="prog-tab" onclick="switchProg('phase-active')">🟠 Phase active</div>
+      <div class="prog-tab" onclick="switchProg('phase-stabilisation')">🟢 Stabilisation</div>
+    </div>
+
+    <!-- PHASE AIGUË -->
+    <div class="prog-content active" id="phase-aigue">
+      <div class="alert-box alert-warning">
+        <div class="al-icon">🟠</div>
+        <div><strong>Phase aiguë (Semaine 1–2) :</strong> Douleur intense, objectif = décompression et soulagement. Mouvements très doux uniquement. Pas de forçage, pas de douleur supplémentaire acceptable.</div>
+      </div>
+
+      <!-- MATIN -->
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-matin">🌅</div>
+          <div class="moment-info">
+            <div class="moment-name">Réveil doux</div>
+            <div class="moment-sub">À faire avant de se lever du lit • 5–7 min</div>
+          </div>
+          <div class="moment-duration">5–7 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Genoux au ventre — allongée</div>
+                <div class="ex-desc">Allongée sur le dos, ramenez doucement les deux genoux vers la poitrine. Tenez avec les mains. Bercements latéraux très légers. Décomprime le bas du dos immédiatement.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 30–45 sec</span>
+                  <span class="ex-badge b-reps">× 3 fois</span>
+                  <span class="ex-badge b-tip">Respiration abdominale</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Rotation lombaire douce</div>
+                <div class="ex-desc">Allongée, genoux fléchis pieds à plat, laissez tomber les deux genoux d'un côté jusqu'à légère résistance (jamais en douleur). Revenez lentement, autre côté.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 20 sec / côté</span>
+                  <span class="ex-badge b-reps">× 3 cycles</span>
+                  <span class="ex-badge b-tip">Épaules au sol</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Lever du lit en bonne posture</div>
+                <div class="ex-desc">Ne jamais se redresser en avant directement. Tourner sur le côté → poser les jambes hors du lit → s'appuyer sur les bras → se lever à la verticale. Protège le dos à chaque réveil.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-tip">Habitude permanente</span>
+                  <span class="ex-badge b-warn">⚠ Ne jamais se plier en avant à froid</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOURNÉE -->
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-jour">☀️</div>
+          <div class="moment-info">
+            <div class="moment-name">Journée — Toutes les 30–45 min</div>
+            <div class="moment-sub">Micro-pauses indispensables • 2–3 min chacune</div>
+          </div>
+          <div class="moment-duration">2–3 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="alert-box alert-info" style="margin-bottom:16px;">
+            <div class="al-icon">💡</div>
+            <div>La station assise est l'ennemie n°1 de la sciatique. Programmez une alarme toutes les 30 minutes pour vous lever et marcher 2 minutes.</div>
+          </div>
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Marche douce à plat</div>
+                <div class="ex-desc">Marcher lentement, pas normale, dos droit. La marche est un des meilleurs anti-sciatique : elle libère des endorphines, hydrate les disques et mobilise le nerf sans compression.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 5–10 min</span>
+                  <span class="ex-badge b-reps">3–4× par jour</span>
+                  <span class="ex-badge b-sage">✓ Activité fortement recommandée</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Décompression debout — inclinaison arrière douce</div>
+                <div class="ex-desc">Debout, mains dans le dos (creux lombaire), inclinez-vous légèrement en arrière (5–10°). Tenez 5 secondes. Technique McKenzie adaptée pour hernie discale — soulagement souvent rapide.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 5 sec</span>
+                  <span class="ex-badge b-reps">× 10 répétitions</span>
+                  <span class="ex-badge b-tip">Toutes les heures</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Application de chaleur</div>
+                <div class="ex-desc">Bouillotte ou patch chauffant sur le bas du dos (pas sur la jambe), 15–20 minutes. La chaleur décontracte les muscles paravertébraux qui compriment souvent le nerf.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 15–20 min</span>
+                  <span class="ex-badge b-reps">2–3× par jour</span>
+                  <span class="ex-badge b-warn">⚠ Jamais directement sur la peau</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOIR -->
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-soir">🌙</div>
+          <div class="moment-info">
+            <div class="moment-name">Soir — Étirements doux</div>
+            <div class="moment-sub">Sur tapis ou lit ferme • 15–20 min</div>
+          </div>
+          <div class="moment-duration">15–20 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Étirement piriforme (figure 4)</div>
+                <div class="ex-desc">Allongée sur le dos. Pied droit posé sur genou gauche. Ramenez la jambe gauche vers vous en tenant la cuisse. Vous sentez un étirement profond dans la fesse gauche. Le piriforme est souvent à l'origine des sciatiques.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 30–60 sec</span>
+                  <span class="ex-badge b-reps">× 3 côté gauche</span>
+                  <span class="ex-badge b-tip">Respiration lente</span>
+                  <span class="ex-badge b-warn">⚠ Jamais douleur vive</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Étirement fessier profond</div>
+                <div class="ex-desc">Allongée, ramenez un genou vers l'épaule opposée en croisant. Sentez l'étirement dans la fesse. Très efficace pour relâcher la tension sur le nerf sciatique au niveau du piriforme.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 30 sec</span>
+                  <span class="ex-badge b-reps">× 3 / côté</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Position fœtale + respiration</div>
+                <div class="ex-desc">Allongée en boule sur le côté gauche, genoux ramenés. Fermez les yeux. Inspirez 4 secondes, expirez 6 secondes. 10 cycles. Cette position est souvent celle qui soulage le plus la nuit — à conserver pour dormir.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 5 min</span>
+                  <span class="ex-badge b-sage">✓ Position idéale pour dormir</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">4</div>
+              <div class="ex-content">
+                <div class="ex-title">Relaxation progressive (scan corporel)</div>
+                <div class="ex-desc">Allongée, contractez puis relâchez chaque groupe musculaire en remontant des pieds jusqu'à la tête. Réduit les tensions réflexes qui aggravent la compression nerveuse. La douleur chronique crée des tensions compensatoires partout.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 10 min</span>
+                  <span class="ex-badge b-tip">Idéal avant de s'endormir</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /phase-aigue -->
+
+    <!-- PHASE ACTIVE -->
+    <div class="prog-content" id="phase-active">
+      <div class="alert-box alert-info">
+        <div class="al-icon">🟠</div>
+        <div><strong>Phase active (Semaine 3–6) :</strong> La douleur commence à diminuer. On ajoute du renforcement musculaire doux pour stabiliser le rachis. Continuez les exercices de la phase aiguë.</div>
+      </div>
+
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-matin">🌅</div>
+          <div class="moment-info">
+            <div class="moment-name">Renforcement — Gainage lombaire</div>
+            <div class="moment-sub">Matin ou après-midi • 20 min</div>
+          </div>
+          <div class="moment-duration">20 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Pont fessier (glute bridge)</div>
+                <div class="ex-desc">Allongée sur le dos, genoux fléchis. Montez lentement les hanches en contractant les fesses. Dos droit en diagonale. Tenez 5 secondes en haut. Renforce fessiers et ischio-jambiers qui soutiennent le bas du dos.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 5 sec en haut</span>
+                  <span class="ex-badge b-reps">3 × 10</span>
+                  <span class="ex-badge b-tip">Contracter les fesses fort</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Bird-dog (chien d'arrêt)</div>
+                <div class="ex-desc">À 4 pattes, dos plat. Tendez simultanément le bras droit et la jambe gauche. Gardez le bassin horizontal. Revenez. Alternez. Exercice clé pour stabiliser la colonne sans compression.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 5 sec</span>
+                  <span class="ex-badge b-reps">3 × 8 / côté</span>
+                  <span class="ex-badge b-warn">⚠ Ne pas cambrer le dos</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Étirement ischio-jambiers allongée</div>
+                <div class="ex-desc">Allongée, saisissez la cuisse gauche à deux mains et tendez doucement le genou jusqu'à sentir l'étirement à l'arrière de la cuisse. Les ischio-jambiers tendus tirent sur le bassin et aggravent la sciatique.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 30 sec</span>
+                  <span class="ex-badge b-reps">× 3 / jambe</span>
+                  <span class="ex-badge b-tip">Genou légèrement fléchi ok</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">4</div>
+              <div class="ex-content">
+                <div class="ex-title">Planche sur genoux — gainage anterior</div>
+                <div class="ex-desc">Planche classique mais sur les genoux. Corps en diagonale, abdominaux contractés. Maintenir 15–20 secondes. Renforce le gainage abdominal qui protège les lombaires.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 15–20 sec</span>
+                  <span class="ex-badge b-reps">× 3</span>
+                  <span class="ex-badge b-tip">Ne pas rentrer les fesses</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">5</div>
+              <div class="ex-content">
+                <div class="ex-title">Marche nordique ou piscine</div>
+                <div class="ex-desc">La natation (crawl dos ou brasse) et l'aquagym sont excellents : décompression dans l'eau, renforcement en douceur. La marche nordique stabilise la colonne mieux que la marche simple.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 20–30 min</span>
+                  <span class="ex-badge b-reps">3–4× / semaine</span>
+                  <span class="ex-badge b-sage">✓ Activités idéales</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-soir">🌙</div>
+          <div class="moment-info">
+            <div class="moment-name">Étirements profonds du soir</div>
+            <div class="moment-sub">25–30 min, ambiance calme</div>
+          </div>
+          <div class="moment-duration">25–30 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Posture de l'enfant (Child's pose)</div>
+                <div class="ex-desc">À genoux, asseyez-vous sur les talons et allongez les bras devant vous sur le sol, front posé. Relâchement total de toute la chaîne postérieure. Tenue longue et respirante.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 1–2 min</span>
+                  <span class="ex-badge b-tip">Relâcher le ventre</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Pigeon au sol (version douce)</div>
+                <div class="ex-desc">Allongée, ramenez la jambe gauche pliée devant vous (genou à 90°), jambe droite allongée derrière. Penchez-vous en avant sur les avant-bras. Étirement profond du piriforme, fessier, hanche.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 45–60 sec</span>
+                  <span class="ex-badge b-reps">× 2 côté gauche</span>
+                  <span class="ex-badge b-warn">⚠ Adapté si douleur acceptable</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Torsion vertébrale allongée</div>
+                <div class="ex-desc">Allongée sur le dos. Pliez le genou gauche, croisez-le sur la droite en laissant tomber vers le sol à droite. Bras gauche étendu à 90°. Regardez la main gauche. Rotation bénéfique pour les disques.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 45 sec</span>
+                  <span class="ex-badge b-reps">× 2 / côté</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /phase-active -->
+
+    <!-- PHASE STABILISATION -->
+    <div class="prog-content" id="phase-stabilisation">
+      <div class="alert-box" style="background:var(--sage-light);border:1px solid #c0d8c0;">
+        <div class="al-icon">🟢</div>
+        <div><strong>Phase stabilisation (Semaine 7+) :</strong> La douleur est nettement améliorée. Objectif = prévenir les récidives par un renforcement régulier et de bonnes habitudes définitives.</div>
+      </div>
+
+      <div class="moment-block">
+        <div class="moment-header" onclick="toggleMoment(this)">
+          <div class="moment-icon icon-jour">💪</div>
+          <div class="moment-info">
+            <div class="moment-name">Programme renforcement complet</div>
+            <div class="moment-sub">3× par semaine • 30–35 min</div>
+          </div>
+          <div class="moment-duration">30–35 min</div>
+          <div class="moment-toggle">▾</div>
+        </div>
+        <div class="moment-body">
+          <div class="ex-list">
+            <div class="ex-item">
+              <div class="ex-num">1</div>
+              <div class="ex-content">
+                <div class="ex-title">Squat avec chaise (appui)</div>
+                <div class="ex-desc">Debout devant une chaise, dos droit. Fléchissez les genoux comme pour s'asseoir (ne pas s'asseoir), revenez. Renforce cuisses, fessiers et stabilisateurs lombaires. Essentiel pour la prévention.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-reps">3 × 12</span>
+                  <span class="ex-badge b-tip">Genoux dans l'axe des pieds</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">2</div>
+              <div class="ex-content">
+                <div class="ex-title">Pont fessier unilatéral</div>
+                <div class="ex-desc">Pont classique mais une jambe tendue dans les airs. Beaucoup plus difficile. Renforce asymétriquement le côté douloureux pour corriger les déséquilibres musculaires.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-reps">3 × 8 / côté</span>
+                  <span class="ex-badge b-time">⏱ 3 sec en haut</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">3</div>
+              <div class="ex-content">
+                <div class="ex-title">Planche latérale sur genoux</div>
+                <div class="ex-desc">Appui sur le coude latéral et les genoux. Corps en diagonale. Renforce le carré des lombes et les obliques — muscles clés pour la stabilité vertébrale.</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 20–30 sec</span>
+                  <span class="ex-badge b-reps">× 3 / côté</span>
+                </div>
+              </div>
+            </div>
+            <div class="ex-item">
+              <div class="ex-num">4</div>
+              <div class="ex-content">
+                <div class="ex-title">Yoga doux — Cours en ligne</div>
+                <div class="ex-desc">Le yoga doux (Yin yoga, yoga thérapeutique) est prouvé scientifiquement pour réduire les douleurs lombaires chroniques. 20–30 min, 2× par semaine. Nombreuses ressources gratuites sur YouTube ("yoga sciatica relief").</div>
+                <div class="ex-meta">
+                  <span class="ex-badge b-time">⏱ 20–30 min</span>
+                  <span class="ex-badge b-reps">2× / semaine</span>
+                  <span class="ex-badge b-sage">✓ Très recommandé long terme</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /phase-stabilisation -->
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── ASTUCES ── -->
+  <section id="astuces">
+    <div class="section-header">
+      <div class="section-tag">Astuces</div>
+      <div class="section-title">Soulager la douleur au quotidien</div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="t-icon">🌡️</div>
+        <h4>Chaleur vs Froid</h4>
+        <p>La <strong>chaleur</strong> (bouillotte) est préférable pour la sciatique chronique : elle détend les muscles contractés. Le <strong>froid</strong> (poche de glace) peut aider en phase aiguë les 48 premières heures en cas d'inflammation intense.</p>
+        <div class="t-highlight">👉 Chaleur 15–20 min, 2–3× / jour sur les lombaires</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🛏️</div>
+        <h4>Position pour dormir</h4>
+        <p>Dormez sur le côté en position fœtale avec un coussin entre les genoux. Si vous dormez sur le dos, mettez un coussin sous les genoux. Évitez de dormir sur le ventre (cambre le bas du dos).</p>
+        <div class="t-highlight">👉 Coussin entre les genoux = règle d'or</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🪑</div>
+        <h4>S'asseoir correctement</h4>
+        <p>Chaise avec dossier droit, pieds à plat au sol. Utilisez un coussin lombaire (rouleau). Ne croisez jamais les jambes. Fesses au fond de la chaise. Levez-vous toutes les 30 minutes minimum.</p>
+        <div class="t-highlight">👉 Alarme toutes les 30 min pour se lever</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🚿</div>
+        <h4>Douche chaude libératrice</h4>
+        <p>Une douche chaude le matin sur le bas du dos pendant 5–10 minutes aide à "démarrer" la journée plus facilement. La chaleur de l'eau prépare les muscles à la mobilité matinale.</p>
+        <div class="t-highlight">👉 Avant les exercices du matin</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">💊</div>
+        <h4>Traitements médicaux</h4>
+        <p>Les anti-inflammatoires (AINS) prescrits par le médecin peuvent aider en phase aiguë. Les infiltrations de corticoïdes sont efficaces dans les cas résistants. Toujours sur prescription médicale.</p>
+        <div class="t-highlight">👉 Consultez votre médecin si douleur > 6/10</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🧘‍♀️</div>
+        <h4>Stress & Douleur</h4>
+        <p>Le stress amplifie la perception de la douleur nerveuse. La cohérence cardiaque (5 min de respiration 5-5), la méditation douce ou simplement écouter de la musique apaisante peuvent réduire significativement la douleur.</p>
+        <div class="t-highlight">👉 App Respirelax, Calm, Petit Bambou</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🏊‍♀️</div>
+        <h4>Natation & Aquagym</h4>
+        <p>La piscine est le sport idéal pour la sciatique. L'eau porte le corps, supprime la compression gravitationnelle sur les disques, et permet de bouger sans douleur. Même 15 min d'aquamarche est bénéfique.</p>
+        <div class="t-highlight">👉 Évitez la brasse (cambre le dos)</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">👟</div>
+        <h4>Chaussures & Semelles</h4>
+        <p>Des chaussures avec bon amorti et soutien de voûte plantaire réduisent les vibrations transmises à la colonne. Des semelles orthopédiques sur prescription peuvent corriger des inégalités de jambes qui aggravent la sciatique.</p>
+        <div class="t-highlight">👉 Éviter les talons hauts et semelles dures</div>
+      </div>
+      <div class="tip-card">
+        <div class="t-icon">🥗</div>
+        <h4>Alimentation anti-inflammatoire</h4>
+        <p>Augmentez les oméga-3 (poissons gras, noix), le curcuma, le gingembre. Réduisez les sucres et aliments ultra-transformés qui favorisent l'inflammation. Une bonne hydratation (2L/j) hydrate aussi les disques.</p>
+        <div class="t-highlight">👉 Curcuma + poivre noir dans la cuisine</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── POSTURES ── -->
+  <section id="postures">
+    <div class="section-header">
+      <div class="section-tag">Postures</div>
+      <div class="section-title">Bonnes et mauvaises positions</div>
+      <p class="section-desc">Les adopter dès maintenant, définitivement.</p>
+    </div>
+    <div class="posture-grid">
+      <div class="posture-card">
+        <div class="pos-icon">🛌</div>
+        <h4>Dormir sur le côté</h4>
+        <p>Position fœtale, coussin entre les genoux. Ouvre les espaces intervertébraux.</p>
+        <span class="pos-badge good">✓ Recommandée</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">🧍‍♀️</div>
+        <h4>Debout droit</h4>
+        <p>Poids réparti sur les deux pieds, épaules relâchées, menton légèrement rentré.</p>
+        <span class="pos-badge good">✓ Recommandée</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">🪑</div>
+        <h4>Assis avec lombaire</h4>
+        <p>Coussin lombaire, pieds à plat, hanches légèrement plus hautes que les genoux.</p>
+        <span class="pos-badge good">✓ Recommandée</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">🧎‍♀️</div>
+        <h4>Se baisser en fléchissant</h4>
+        <p>Pliez toujours les genoux pour ramasser, dos droit, objet près du corps.</p>
+        <span class="pos-badge good">✓ Recommandée</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">😴</div>
+        <h4>Dormir sur le ventre</h4>
+        <p>Cambre excessivement le bas du dos. Aggrave la compression discale.</p>
+        <span class="pos-badge bad">✗ À éviter</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">🙆‍♀️</div>
+        <h4>Se pencher en avant</h4>
+        <p>Surtout avec charge. Crée une pression énorme sur les disques L4-L5.</p>
+        <span class="pos-badge bad">✗ À éviter</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">🦵</div>
+        <h4>Croiser les jambes</h4>
+        <p>Désaxe le bassin, met en tension asymétrique sur le nerf sciatique.</p>
+        <span class="pos-badge bad">✗ À éviter</span>
+      </div>
+      <div class="posture-card">
+        <div class="pos-icon">📱</div>
+        <h4>Tête penchée en avant</h4>
+        <p>Pour un téléphone ou livre. Crée une tension en cascade sur toute la colonne.</p>
+        <span class="pos-badge bad">✗ À éviter</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── URGENCE ── -->
+  <section id="urgence">
+    <div class="section-header">
+      <div class="section-tag">Important</div>
+      <div class="section-title">Signes qui nécessitent un médecin rapidement</div>
+    </div>
+    <div class="alert-box alert-urgent">
+      <div class="al-icon">🚨</div>
+      <div>
+        <strong>Consultez aux urgences immédiatement si vous présentez :</strong><br><br>
+        • Perte de contrôle de la vessie ou des intestins (signe de syndrome de la queue de cheval)<br>
+        • Engourdissement ou paralysie des deux jambes en même temps<br>
+        • Douleur qui s'aggrave rapidement malgré le repos<br>
+        • Fièvre associée à la douleur dorsale<br>
+        • Chute brutale sans raison lors de la marche
+      </div>
+    </div>
+    <div class="alert-box alert-warning">
+      <div class="al-icon">⚠️</div>
+      <div>
+        <strong>Consultez votre médecin prochainement si :</strong><br><br>
+        • La douleur ne s'améliore pas après 4–6 semaines de traitement conservateur<br>
+        • La douleur est constamment > 7/10 malgré les antidouleurs<br>
+        • Faiblesse musculaire progressive dans la jambe ou le pied<br>
+        • La sciatique dure depuis plus d'un an sans amélioration (comme c'est le cas ici → consultation IRM recommandée)
+      </div>
+    </div>
+    <div class="alert-box alert-info">
+      <div class="al-icon">👩‍⚕️</div>
+      <div>
+        <strong>Professionnels à consulter :</strong> Médecin généraliste (point de départ), Rhumatologue ou Neurochirurgien (si persistance), Kinésithérapeute spécialisé rachis (indispensable), Ostéopathe (en complément), Algologue (spécialiste de la douleur chronique).
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SUIVI ── -->
+  <section id="suivi">
+    <div class="section-header">
+      <div class="section-tag">Mon suivi</div>
+      <div class="section-title">Journal de progression</div>
+      <p class="section-desc">Cochez les jours où vous avez fait votre programme. Notez votre niveau de douleur chaque soir.</p>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card);margin-bottom:20px;">
+      <h4 style="font-family:'Lora',serif;font-size:16px;margin-bottom:6px;">📅 Progression sur 4 semaines</h4>
+      <p class="tracker-label">Cliquez sur un jour pour le marquer comme complété</p>
+      <div style="overflow-x:auto;">
+        <div style="display:grid;grid-template-columns:60px repeat(7,1fr);gap:4px;min-width:340px;margin-bottom:8px;">
+          <div style="font-size:10px;color:var(--muted);"></div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">L</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">M</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">M</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">J</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">V</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">S</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:center;">D</div>
+        </div>
+        <div id="tracker-grid" style="display:grid;grid-template-columns:60px repeat(7,1fr);gap:4px;min-width:340px;"></div>
+      </div>
+      <div id="tracker-stats" style="margin-top:14px;font-size:13px;color:var(--text-soft);"></div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card);">
+      <h4 style="font-family:'Lora',serif;font-size:16px;margin-bottom:14px;">📊 Douleur du moment (0 = aucune, 10 = insupportable)</h4>
+      <div class="pain-scale">
+        <div class="pain-dot p1" onclick="selectPain(1)">1</div>
+        <div class="pain-dot p2" onclick="selectPain(2)">2</div>
+        <div class="pain-dot p3" onclick="selectPain(3)">3</div>
+        <div class="pain-dot p4" onclick="selectPain(4)">4</div>
+        <div class="pain-dot p5" onclick="selectPain(5)">5</div>
+        <div class="pain-dot p6" onclick="selectPain(6)">6</div>
+        <div class="pain-dot p7" onclick="selectPain(7)">7</div>
+        <div class="pain-dot p8" onclick="selectPain(8)">8</div>
+        <div class="pain-dot p9" onclick="selectPain(9)">9</div>
+        <div class="pain-dot p10" onclick="selectPain(10)">10</div>
+      </div>
+      <div id="pain-feedback"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  <strong>Programme Sciatique — Soulager & Récupérer</strong><br>
+  Ce programme est informatif uniquement. Il ne remplace pas un avis médical.<br>
+  Consultez un médecin ou kinésithérapeute pour un suivi personnalisé.<br><br>
+  <span style="opacity:.6;">Conçu avec soin • Basé sur les recommandations de physiothérapie actuelles</span>
+</footer>
+
+<script>
+  /* ── PROGRAMME TABS ─────────────────────── */
+  function switchProg(id) {
+    document.querySelectorAll('.prog-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.prog-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  /* ── MOMENT TOGGLE ──────────────────────── */
+  function toggleMoment(header) {
+    const body   = header.nextElementSibling;
+    const toggle = header.querySelector('.moment-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+
+  /* ── TRACKER ────────────────────────────── */
+  const WEEKS = 4;
+  const DAYS  = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  let done = JSON.parse(localStorage.getItem('sciatique-tracker') || '{}');
+
+  function buildTracker() {
+    const grid = document.getElementById('tracker-grid');
+    grid.innerHTML = '';
+    for (let w = 0; w < WEEKS; w++) {
+      const label = document.createElement('div');
+      label.style.cssText = 'font-size:11px;font-weight:700;color:var(--muted);display:flex;align-items:center;padding-right:4px;';
+      label.textContent = 'S' + (w + 1);
+      grid.appendChild(label);
+      for (let d = 0; d < 7; d++) {
+        const key  = `${w}-${d}`;
+        const cell = document.createElement('div');
+        cell.className = 'day-cell' + (done[key] ? ' done' : '');
+        cell.textContent = done[key] ? '✓' : (d < 5 ? '○' : '—');
+        cell.title = DAYS[d] + ' S' + (w + 1);
+        cell.onclick = () => {
+          done[key] = !done[key];
+          try { localStorage.setItem('sciatique-tracker', JSON.stringify(done)); } catch(e){}
+          buildTracker();
+        };
+        grid.appendChild(cell);
+      }
+    }
+    const total    = Object.values(done).filter(Boolean).length;
+    const possible = WEEKS * 5;
+    document.getElementById('tracker-stats').innerHTML =
+      `<strong style="color:var(--teal)">${total}</strong> jours complétés sur ${possible} jours de programme • <strong style="color:var(--teal)">${Math.round(total/possible*100)}%</strong> d'assiduité`;
+  }
+  buildTracker();
+
+  /* ── PAIN SCALE ─────────────────────────── */
+  const painMessages = {
+    1:  ['1 / 10 — Presque aucune douleur 🌿', 'var(--sage)'],
+    2:  ['2 / 10 — Très légère gêne ✅', 'var(--sage)'],
+    3:  ['3 / 10 — Gêne modérée — programme complet conseillé 🟡', 'var(--sage)'],
+    4:  ['4 / 10 — Douleur légère — restez actif 🟡', '#b8a020'],
+    5:  ['5 / 10 — Douleur modérée — adaptez l\'intensité 🟠', '#d4845a'],
+    6:  ['6 / 10 — Douleur notable — phase douce uniquement 🟠', '#d4845a'],
+    7:  ['7 / 10 — Douleur importante — chaleur + repos + médecin si persistant 🔴', '#c05040'],
+    8:  ['8 / 10 — Douleur intense — consultez votre médecin 🔴', '#c05040'],
+    9:  ['9 / 10 — Douleur sévère — consultation médicale urgente 🚨', '#a03030'],
+    10: ['10 / 10 — Douleur insupportable — urgences 🚨', '#a03030'],
+  };
+  function selectPain(n) {
+    document.querySelectorAll('.pain-dot').forEach(el => el.classList.remove('selected'));
+    document.querySelector('.p'+n).classList.add('selected');
+    const [msg, color] = painMessages[n];
+    const fb = document.getElementById('pain-feedback');
+    fb.textContent = msg;
+    fb.style.color = color;
+  }
+
+  /* ── SMOOTH SCROLL FOR NAV ──────────────── */
+  document.querySelectorAll('.nav-pill').forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      const id = pill.getAttribute('href').slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
